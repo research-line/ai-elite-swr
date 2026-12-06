@@ -171,6 +171,17 @@ cd ../../paper_A && pdflatex KI_Elite_v3_en.tex && pdflatex KI_Elite_v3_en.tex
 cd ../paper_B && pdflatex SWR_v4_en.tex && pdflatex SWR_v4_en.tex
 ```
 
+## Verification & Testing
+
+Run the repository hygiene, metadata, privacy, and manuscript integrity checks from the repository root:
+
+```bash
+ruff check --no-cache .
+python -B -m compileall -q _data_A _results_A tests paper_A paper_B conftest.py
+python -B -m pytest
+python -B -m pip install --no-deps --no-build-isolation --dry-run .
+```
+
 ## Citation
 
 ```bibtex
@@ -208,9 +219,16 @@ Claude Sonnet 4.5 (Anthropic): All 100 individual-level dimensional ratings.
 Claude Opus 4.6 (Anthropic): Group-level syntheses, statistical analyses, validation experiments, manuscript support.
 Research design, research questions, methodological decisions, interpretation, and all substantive conclusions originate from the author.
 
+## Community & Governance
+
+- Security policy & private vulnerability contact: [`SECURITY.md`](SECURITY.md)
+- Contribution workflow & verification steps: [`CONTRIBUTING.md`](CONTRIBUTING.md)
+- Code of Conduct: [`CODE_OF_CONDUCT.md`](CODE_OF_CONDUCT.md)
+- Release & maintenance history: [`CHANGELOG.md`](CHANGELOG.md)
+
 ## License
 
-CC-BY 4.0
+CC-BY 4.0 ([`LICENSE`](LICENSE), [`NOTICE`](NOTICE))
 
 ---
 

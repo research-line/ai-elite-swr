@@ -248,3 +248,19 @@ Plan.txt
 # Private F22 Phase-1 contract package (SWR-F22-ICC-CONTRACT-20261001)
 /_results/SWR_F22_ICC_CONTRACT_2026-10-01/
 /_claims/drafts/SWR_F22_ICC_2026-10-01.json
+
+# Test & linter caches (CWD-independent basetemp per T-20261114-932985855)
+.pytest_temp/
+.pytest_tmp/
+.ruff_cache/
+
+# Operational logs & internal decision/runtime files (Pre-Push Data-Gate)
+*MARKETING-LOG*
+MARKETING-LOG.txt
+TO-DECIDE-USER*
+inbox_config*
+*export*.csv
+*dump*
+data/temp/
+*.sqlite*
+*.bachdb*

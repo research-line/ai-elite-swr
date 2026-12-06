@@ -1,5 +1,5 @@
 [build-system]
-requires = ["setuptools>=61.0"]
+requires = ["setuptools>=77.0.3"]
 build-backend = "setuptools.build_meta"
 
 [project]
@@ -8,9 +8,10 @@ version = "8.1.1"
 description = "Synthetic Worldview Reconstruction (SWR) applied to the AI Elite — Open Research Repository & Data Pipeline"
 readme = "README.md"
 requires-python = ">=3.10"
-license = { text = "CC-BY-4.0" }
+license = "CC-BY-4.0"
+license-files = ["LICENSE", "NOTICE"]
 authors = [
-    { name = "Lukas Geiger" }
+    { name = "Lukas Geiger" },
 ]
 keywords = [
     "synthetic-worldview-reconstruction",
@@ -19,7 +20,7 @@ keywords = [
     "ai-governance",
     "llm-assisted-sociology",
     "belief-system-analysis",
-    "open-science"
+    "open-science",
 ]
 classifiers = [
     "Development Status :: 5 - Production/Stable",
@@ -27,18 +28,55 @@ classifiers = [
     "Programming Language :: Python :: 3",
     "Programming Language :: Python :: 3.10",
     "Programming Language :: Python :: 3.11",
-    "Topic :: Scientific/Engineering :: Artificial Intelligence"
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Topic :: Scientific/Engineering :: Artificial Intelligence",
 ]
 
 [project.urls]
 Homepage = "https://github.com/research-line/ai-elite-swr"
 Repository = "https://github.com/research-line/ai-elite-swr.git"
 Documentation = "https://github.com/research-line/ai-elite-swr#readme"
+Issues = "https://github.com/research-line/ai-elite-swr/issues"
+Changelog = "https://github.com/research-line/ai-elite-swr/blob/master/CHANGELOG.md"
 "Paper A DOI" = "https://doi.org/10.5281/zenodo.20686161"
 "Paper B DOI" = "https://doi.org/10.5281/zenodo.20260688"
+
+[tool.setuptools]
+packages = []
+py-modules = []
 
 [tool.pytest.ini_options]
 minversion = "7.0"
 testpaths = ["tests"]
 python_files = ["test_*.py"]
-pythonpath = "."
+pythonpath = ["."]
+addopts = "-ra --strict-markers"
+xfail_strict = true
+norecursedirs = [
+    ".git",
+    ".pytest_temp",
+    ".pytest_tmp",
+    ".venv",
+    "venv",
+    "_archive",
+    "_bad_bank",
+    "build",
+    "dist",
+]
+
+[tool.ruff]
+target-version = "py310"
+line-length = 120
+extend-exclude = [
+    "_archive",
+    "_bad_bank",
+    "_data_A",
+    "_results_A",
+    "paper_A",
+    "paper_B",
+    "prompts",
+]
+
+[tool.ruff.lint]
+select = ["E", "F", "I"]

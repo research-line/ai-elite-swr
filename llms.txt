@@ -4,7 +4,7 @@ Canonical repository: https://github.com/research-line/ai-elite-swr
 License: CC-BY-4.0
 Primary language: English
 Project type: open research repository with papers, data pipeline scripts, validation reports, figures, and prompt protocols.
-Last checked: 2026-07-27
+Last checked: 2026-12-06
 
 ## Short Description
 
@@ -20,6 +20,10 @@ Synthetic Worldview Reconstruction (SWR) applied to the AI Elite is a two-paper 
 - Paper B checks: _results_B/
 - Figures: _results_A/figures/
 - Data pipeline bootstrap: _data_A/tools/create_db.py
+- Package & test configuration: pyproject.toml
+- Contract & integrity test suite: tests/
+- Security policy: SECURITY.md
+- Contributing guide: CONTRIBUTING.md
 
 ## Citation Context
 
