@@ -31,10 +31,15 @@ def test_no_confidential_files_tracked():
         r"^ZENODO_CREDENTIALS",
         r"^CHECKS-REG",
         r"^CHECKS-LOG",
+        r"^LOCK.*\.txt$",
+        r"MARKETING-LOG",
+        r"^TO-DECIDE-USER",
         r"_proof-notes",
         r"_bad_bank",
         r"\.env$",
         r"credentials\.json$",
+        r"^\.pytest_temp",
+        r"^\.pytest_tmp",
     ]
 
     leaks = []
@@ -57,6 +62,24 @@ def test_gitignore_managed_block():
     assert "**/PROJEKTPLAN.md" in content
 
 
+def test_gitignore_hygiene_and_datagate():
+    content = (REPO_ROOT / ".gitignore").read_text(encoding="utf-8")
+    for pattern in (
+        ".pytest_temp/",
+        ".pytest_tmp/",
+        ".ruff_cache/",
+        "*MARKETING-LOG*",
+        "TO-DECIDE-USER*",
+        "inbox_config*",
+        "*export*.csv",
+        "*dump*",
+        "data/temp/",
+        "*.sqlite*",
+        "*.bachdb*",
+    ):
+        assert pattern in content, f".gitignore missing data-gate pattern {pattern!r}"
+
+
 def test_no_unblinded_databases_in_repo():
     res = subprocess.run(
         ["git", "ls-files"],
@@ -70,4 +93,6 @@ def test_no_unblinded_databases_in_repo():
         assert not f.endswith(".db"), f"Direct SQLite database {f} must not be tracked in git"
         assert not f.endswith(".db-wal"), f"WAL file {f} must not be tracked"
         assert not f.endswith(".db-shm"), f"SHM file {f} must not be tracked"
+        assert ".sqlite" not in f, f"SQLite file {f} must not be tracked"
+        assert ".bachdb" not in f, f"BachDB file {f} must not be tracked"
         assert "_raw_recovery" not in f, f"Raw recovery directory {f} must not be tracked"

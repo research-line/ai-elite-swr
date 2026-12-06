@@ -2,6 +2,17 @@
 
 All notable changes to the **Synthetic Worldview Reconstruction (SWR) — AI Elite** project are documented in this file.
 
+## [Unreleased]
+
+### Repository Hygiene & CI Hardening (Pfad A)
+- **PEP 639 Packaging & Flat-Layout Fix**: Migrated `pyproject.toml` to `setuptools>=77.0.3` with PEP 639 string `license = "CC-BY-4.0"`, `license-files = ["LICENSE", "NOTICE"]`, Python `3.12`/`3.13` classifiers, `Issues`/`Changelog` URLs, and `[tool.setuptools]` (`packages = []`, `py-modules = []`) so `pip install --dry-run .` resolves cleanly without flat-layout discovery errors (`version = "8.1.1"` frozen).
+- **Pytest CWD Isolation**: Added root `conftest.py` anchoring `basetemp` to `config.rootpath / ".pytest_temp"` when `--basetemp` is omitted, and configured `[tool.pytest.ini_options]` with `--strict-markers`, `xfail_strict = true`, and extended `norecursedirs` without a relative `--basetemp` flag.
+- **CI Matrix & Automation Guards**: Expanded `.github/workflows/ci.yml` to `ubuntu-latest` (Python `3.10`–`3.13`) and `windows-latest` (Python `3.12`–`3.13`), adding `workflow_dispatch`, `concurrency`, `timeout-minutes`, `ruff check`, external-CWD pytest zero-leak verification, and a `packaging` job (`pip check` + `pip install --dry-run .`). Added `concurrency`/`timeout-minutes` to `stale.yml`, bot-actor guard to `welcome.yml`, and `.github/dependabot.yml`.
+- **Governance & Data-Gate**: Added `SECURITY.md` (email-first vulnerability reporting), `CONTRIBUTING.md`, `CODE_OF_CONDUCT.md`, `.github/ISSUE_TEMPLATE/{bug_report,feature_request}.md`, and `.gitignore` ignores for `.pytest_temp/`, `.pytest_tmp/`, `.ruff_cache/`, and local operational/runtime files.
+- **Root Docs & Contract Tests**: Aligned `README.md` (`Verification & Testing`, `Community & Governance`) and `llms.txt` (`Last checked: 2026-12-06`) and expanded contract tests in `tests/test_metadata.py` and `tests/test_privacy_and_security.py`.
+
+---
+
 ## [v8.1.2] - 2026-07-27
 
 ### Discoverability & System Architecture Audit (Pfad B)
